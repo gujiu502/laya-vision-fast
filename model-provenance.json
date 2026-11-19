@@ -1,0 +1,69 @@
+{
+  "parent": "laya-vision-minimal",
+  "training": false,
+  "benchmark_data_sha256": "9fcf4def08b3c6b1f2a043897d65c6721f4d146c2b3eff18214a1f7fa6ad992e",
+  "frozen_vision_index": 0.861,
+  "jev_114_same_cases": 0.851,
+  "represented_weight_bytes": 5788816967,
+  "parent_weight_bytes": 6515513941,
+  "qwen_upstream": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
+  "qwen_source_file": "Qwen3.5-9B-IQ4_XS.gguf",
+  "qwen_head_rows": 62,
+  "original_output_vocab": 248320,
+  "verified_byte_identical_qwen_trunk": true,
+  "vision_clip_bits": 8,
+  "sentiment_weight_bits": 6,
+  "projector_quantization": "Q4_0",
+  "in_process_ocr": true,
+  "sentiment_cuda_fp16": true,
+  "llama_runtime": "ggml-org/llama.cpp b12503 Windows x64 Vulkan",
+  "frozen_evidence": "evidence/vision_metrics.json",
+  "components": [
+    {
+      "file": "fusion.safetensors",
+      "size": 674,
+      "sha256": "0115dd208b5c2b68364c69b1172c1a8ec3bba2af63c363536d00d3807171d624"
+    },
+    {
+      "file": "sentiment-ar/model.compact.safetensors",
+      "size": 226349092,
+      "sha256": "7c333f20540f82a2d127ceb648acf856d85f5aedb16dfc384d0e8f952c55c813"
+    },
+    {
+      "file": "sentiment-en/model.compact.safetensors",
+      "size": 279587688,
+      "sha256": "77bb575d188ea0c214f55084f8c5509c79356097650de71958db293b586e6a8f"
+    },
+    {
+      "file": "tessdata/ara.traineddata",
+      "size": 12603724,
+      "sha256": "ab9d157d8e38ca00e7e39c7d5363a5239e053f5b0dbdb3167dde9d8124335896"
+    },
+    {
+      "file": "tessdata/eng.traineddata",
+      "size": 15400601,
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+    },
+    {
+      "file": "vision-clip/model.compact.safetensors",
+      "size": 457523484,
+      "sha256": "bc218ad75eca922fecc561e312e69a17d66cf17b152d12930ba9997ba0f7dbef"
+    },
+    {
+      "file": "vision-qwen/decision-head.safetensors",
+      "size": 1015992,
+      "sha256": "9587140ebaaee031cb90a103e37c643c7914b460dc2a46db4243bf50de212c21"
+    },
+    {
+      "file": "vision-qwen/mmproj.gguf",
+      "size": 462037440,
+      "sha256": "6ab61f985d6b22ce5b3f84410adf7a81c1eb8600d362a25fe8750fda7911908b"
+    },
+    {
+      "file": "vision-qwen/model.gguf",
+      "size": 4334298272,
+      "sha256": "7fead07994ac79d146567b07d42961a20bbe7523d1e7229e1e0b1aeb1ac74c56"
+    }
+  ],
+  "release": "v0.1.0"
+}

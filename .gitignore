@@ -1,0 +1,6 @@
+.venv/
+.runtime/
+.downloads/
+models/
+__pycache__/
+*.pyc

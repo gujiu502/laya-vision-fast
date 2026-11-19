@@ -1,0 +1,69 @@
+{
+  "data_sha256": "9fcf4def08b3c6b1f2a043897d65c6721f4d146c2b3eff18214a1f7fa6ad992e",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "timing": "warmed single-image predict, serial counterbalanced blocks",
+  "case_count": 60,
+  "warmup_excluded": true,
+  "summary_ms": {
+    "all": {
+      "previous": {
+        "p50": 213.5,
+        "p95": 745.4
+      },
+      "fast": {
+        "p50": 81.4,
+        "p95": 725.1
+      }
+    },
+    "img_ar_sentiment": {
+      "previous": {
+        "p50": 131.9,
+        "p95": 175.2
+      },
+      "fast": {
+        "p50": 60.6,
+        "p95": 85.1
+      }
+    },
+    "img_count": {
+      "previous": {
+        "p50": 716.1,
+        "p95": 954.0
+      },
+      "fast": {
+        "p50": 702.8,
+        "p95": 872.7
+      }
+    },
+    "img_pets": {
+      "previous": {
+        "p50": 17.4,
+        "p95": 18.8
+      },
+      "fast": {
+        "p50": 17.1,
+        "p95": 35.0
+      }
+    },
+    "img_sst2": {
+      "previous": {
+        "p50": 236.5,
+        "p95": 349.2
+      },
+      "fast": {
+        "p50": 69.1,
+        "p95": 146.3
+      }
+    },
+    "img_vqa_yesno": {
+      "previous": {
+        "p50": 258.1,
+        "p95": 266.4
+      },
+      "fast": {
+        "p50": 226.7,
+        "p95": 237.5
+      }
+    }
+  }
+}

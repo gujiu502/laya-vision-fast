@@ -1,0 +1,43 @@
+{
+  "tag": "v0.1.0",
+  "repo": "gujiu502/laya-vision-fast",
+  "parts": [
+    {
+      "file": "qwen-model.gguf.part01",
+      "size": 939524096,
+      "sha256": "f509547ba5ee390dc088193c997c0651b47065d79ec6c4ec5b7baf3dde701023"
+    },
+    {
+      "file": "qwen-model.gguf.part02",
+      "size": 939524096,
+      "sha256": "f13322205049b3aea9b20ba7665e886b12606887ddc52c200a614ae457e3c344"
+    },
+    {
+      "file": "qwen-model.gguf.part03",
+      "size": 939524096,
+      "sha256": "05fcb61887637485b5b74fad78bd8cfd97823441b3c6af9bd5ea9a1c654c24a6"
+    },
+    {
+      "file": "qwen-model.gguf.part04",
+      "size": 939524096,
+      "sha256": "f69cb2fdaec2fd1ff3efaef99521b04d97461d16ef07fba8c1518c2ea997304f"
+    },
+    {
+      "file": "qwen-model.gguf.part05",
+      "size": 576201888,
+      "sha256": "4b1303e7d6e7416590ec0a47fcd0c3210158c36ea70cc7edb1f77cc8b534ad44"
+    }
+  ],
+  "core": {
+    "file": "core-weights.zip",
+    "size": 491069554,
+    "sha256": "faaf52dad2fc18758007acc83a4d9f3681bc64547c74869ce350f8f970ab184a"
+  },
+  "core_files": [
+    "fusion.safetensors",
+    "tessdata/ara.traineddata",
+    "tessdata/eng.traineddata",
+    "vision-qwen/decision-head.safetensors",
+    "vision-qwen/mmproj.gguf"
+  ]
+}

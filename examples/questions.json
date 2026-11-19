@@ -1,0 +1,14 @@
+{
+  "count": {
+    "type": "score",
+    "instructions": "How many black squares are in the image?",
+    "criteria": [
+      "exactly zero",
+      "exactly one",
+      "exactly two",
+      "exactly three",
+      "exactly four",
+      "exactly five"
+    ]
+  }
+}

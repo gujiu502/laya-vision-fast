@@ -1,11 +1,11 @@
 {
-  "parent": "laya-vision-minimal",
+  "parent": "laya-vision-fast",
   "training": false,
   "benchmark_data_sha256": "9fcf4def08b3c6b1f2a043897d65c6721f4d146c2b3eff18214a1f7fa6ad992e",
   "frozen_vision_index": 0.861,
   "jev_114_same_cases": 0.851,
-  "represented_weight_bytes": 5788816967,
-  "parent_weight_bytes": 6515513941,
+  "represented_weight_bytes": 5653921256,
+  "parent_weight_bytes": 5788816967,
   "qwen_upstream": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
   "qwen_source_file": "Qwen3.5-9B-IQ4_XS.gguf",
   "qwen_head_rows": 62,
@@ -13,11 +13,11 @@
   "verified_byte_identical_qwen_trunk": true,
   "vision_clip_bits": 8,
   "sentiment_weight_bits": 6,
-  "projector_quantization": "Q4_0",
+  "projector_quantization": "mixed Q4_0/Q8_0",
   "in_process_ocr": true,
   "sentiment_cuda_fp16": true,
   "llama_runtime": "ggml-org/llama.cpp b12503 Windows x64 Vulkan",
-  "frozen_evidence": "evidence/vision_metrics.json",
+  "frozen_evidence": "evidence/r2-vision-metrics.json",
   "components": [
     {
       "file": "fusion.safetensors",
@@ -41,8 +41,8 @@
     },
     {
       "file": "tessdata/eng.traineddata",
-      "size": 15400601,
-      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+      "size": 5199098,
+      "sha256": "651409a6c81603f8565bceb773e3d34f1a77d3fa4e42c6a8458db04810f3bfb2"
     },
     {
       "file": "vision-clip/model.compact.safetensors",
@@ -56,8 +56,8 @@
     },
     {
       "file": "vision-qwen/mmproj.gguf",
-      "size": 462037440,
-      "sha256": "6ab61f985d6b22ce5b3f84410adf7a81c1eb8600d362a25fe8750fda7911908b"
+      "size": 337343232,
+      "sha256": "f29ca29c8c5f8b6991aa747183dd83e79182dfd70db4e36fec69e68b7eb611e6"
     },
     {
       "file": "vision-qwen/model.gguf",
@@ -65,5 +65,7 @@
       "sha256": "7fead07994ac79d146567b07d42961a20bbe7523d1e7229e1e0b1aeb1ac74c56"
     }
   ],
-  "release": "v0.1.0"
+  "english_ocr_precision": "integer",
+  "temporal_release": "r2-temporal-v1",
+  "game_evidence": "evidence/game-results.json"
 }

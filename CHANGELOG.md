@@ -1,5 +1,11 @@
 # Changelog
 
+## r2-temporal-v1
+
+- Published the r2 projector and integer English OCR model.
+- Added the 344-byte time readout and playable demos for rhythm, Breakout and Tetris.
+- Reused the checksummed Qwen shards from v0.1.0 and the pinned upstream expert sources.
+
 ## v0.1.0
 
 - First public Windows release of the 5.39 GiB model for single-token visual decisions.

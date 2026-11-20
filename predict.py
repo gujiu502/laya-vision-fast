@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
     parser.add_argument("questions", type=Path)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models" / "laya-vision-fast")
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models" / "laya-vision-fast-r2")
     args = parser.parse_args()
     image = args.image.resolve(strict=True)
     questions = json.loads(args.questions.read_text(encoding="utf-8"))

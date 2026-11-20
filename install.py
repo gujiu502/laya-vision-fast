@@ -107,7 +107,10 @@ def install_model(destination, cache, upstream):
     prefix = f"https://github.com/{release['repo']}/releases/download/{release['tag']}"
     core = release["core"]
     archive_path = download(f"{prefix}/{core['file']}", cache / core["file"], core)
-    parts = [download(f"{prefix}/{part['file']}", cache / part["file"], part) for part in release["parts"]]
+    parts_tag = release.get("parts_tag", release["tag"])
+    parts_prefix = f"https://github.com/{release['repo']}/releases/download/{parts_tag}"
+    parts = [download(f"{parts_prefix}/{part['file']}", cache / part["file"], part)
+             for part in release["parts"]]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix="laya-install-") as temp:
         stage = Path(temp) / "model"
@@ -150,7 +153,7 @@ def install_runtime(cache):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--destination", type=Path, default=ROOT / "models" / "laya-vision-fast")
+    parser.add_argument("--destination", type=Path, default=ROOT / "models" / "laya-vision-fast-r2")
     parser.add_argument("--cache", type=Path, default=ROOT / ".downloads")
     parser.add_argument("--upstream-dir", type=Path, help="Use verified inputs from an existing model download")
     args = parser.parse_args()

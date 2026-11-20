@@ -1,5 +1,5 @@
 {
-  "tag": "v0.1.0",
+  "tag": "r2-temporal-v1",
   "repo": "gujiu502/laya-vision-fast",
   "parts": [
     {
@@ -29,9 +29,9 @@
     }
   ],
   "core": {
-    "file": "core-weights.zip",
-    "size": 491069554,
-    "sha256": "faaf52dad2fc18758007acc83a4d9f3681bc64547c74869ce350f8f970ab184a"
+    "file": "r2-core-weights.zip",
+    "size": 330229921,
+    "sha256": "2dd6513d4c322068142e90cdfe4be2f30d8aae13d3854a16f01accb116e06901"
   },
   "core_files": [
     "fusion.safetensors",
@@ -39,5 +39,6 @@
     "tessdata/eng.traineddata",
     "vision-qwen/decision-head.safetensors",
     "vision-qwen/mmproj.gguf"
-  ]
+  ],
+  "parts_tag": "v0.1.0"
 }

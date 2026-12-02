@@ -16,7 +16,13 @@ LEFT, TOP, LINE, LANE_WIDTH = 280, 36, 452, 108
 KEYS = tuple("DFJK")
 INK = (242, 240, 249)
 MUTED = (164, 161, 180)
-VIOLET = (148, 111, 255)
+VIOLET = (202, 164, 255)
+BG = (22, 20, 35)
+PANEL = (36, 32, 52)
+BORDER = (77, 67, 101)
+GOOD = (145, 234, 189)
+WARNING = (255, 207, 132)
+CLOSE = pygame.Rect(33, 515, 154, 39)
 MARKER = (197, 169, 252)
 PATTERNS = ((2, 2, 4, 2, 2, 4), (2, 3, 3, 2, 4), (3, 1, 2, 2, 4), (2, 1, 3, 2, 2, 3))
 TITLES = ("Glass Steps", "Jade Switchback", "Night Shuttle", "Prism Drift", "Afterimage")
@@ -103,22 +109,45 @@ class Stage:
     def __init__(self):
         pygame.display.set_caption("Laya Rhythm · Live")
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        icon = pygame.Surface((32, 32), pygame.SRCALPHA)
+        pygame.draw.rect(icon, PANEL, icon.get_rect(), border_radius=7)
+        for index, length in enumerate((10, 18, 13)):
+            pygame.draw.line(icon, VIOLET, (7 + 8 * index, 25), (7 + 8 * index, 25 - length), 3)
+        pygame.display.set_icon(icon)
         self.fonts = {pt: pygame.font.SysFont("Segoe UI", pt) for pt in (14, 16, 20, 24, 38, 48)}
 
     def text(self, msg, x, y, size=16, color=INK):
         self.screen.blit(self.fonts[size].render(str(msg), True, color), (x, y))
 
+    def shell(self, interactive=True):
+        self.screen.fill(BG)
+        for panel in (pygame.Rect(16, 19, 248, 542), pygame.Rect(746, 19, 262, 542)):
+            pygame.draw.rect(self.screen, PANEL, panel, border_radius=18)
+            pygame.draw.rect(self.screen, BORDER, panel, width=1, border_radius=18)
+        if interactive:
+            pygame.draw.rect(self.screen, BORDER, CLOSE, border_radius=8)
+            pygame.draw.rect(self.screen, VIOLET, CLOSE, width=1, border_radius=8)
+            self.text("Close   Esc", CLOSE.x + 19, CLOSE.y + 9, 16)
+
+    def loading(self, title):
+        self.shell(interactive=False)
+        self.text(title, 34, 45, 38)
+        self.text("Model startup", 34, 96, 16, VIOLET)
+        pygame.draw.circle(self.screen, VIOLET, (512, 235), 11, width=3)
+        message = self.fonts[24].render("Loading local model…", True, INK)
+        self.screen.blit(message, message.get_rect(center=(512, 280)))
+        pygame.display.flip()
+
     def draw(self, song, index, state, ignored, flashes, judgement, complete=False):
         screen, frame, result = self.screen, state["frame"], state["result"]
         now = frame["now"]
-        screen.fill((8, 7, 12))
+        self.shell()
         self.text("Laya Rhythm", 32, 38, 38)
-        self.text("AI on keys", 34, 94, 16, VIOLET)
+        self.text("Rhythm evaluation", 34, 94, 16, VIOLET)
         self.text(song.title, 34, 221, 24)
         self.text(f"{'Unseen' if index == 5 else f'{index} / 4'}   ·   {song.bpm} BPM", 35, 259, 16, MUTED)
         pygame.draw.rect(screen, (45, 39, 60), (35, 303, 190, 4), border_radius=2)
         pygame.draw.rect(screen, VIOLET, (35, 303, round(190 * min(1, now / song.duration_us)), 4), border_radius=2)
-        self.text("Esc to close", 35, 510, 14, MUTED)
 
         for lane, key in enumerate(KEYS):
             x = LEFT + lane * LANE_WIDTH
@@ -148,7 +177,7 @@ class Stage:
             self.text(label, 769, y, 16, MUTED)
             self.text(value, 879, y, 16)
         if complete:
-            self.text("Passed" if pct > 0.9 else "Below 90%", 767, 473, 24, VIOLET)
+            self.text("Passed" if pct > 0.9 else "Below 90%", 767, 473, 24, GOOD if pct > 0.9 else WARNING)
         elif judgement and now - judgement[1] < 190_000:
             self.text(judgement[0].upper(), 767, 473, 24, VIOLET)
         pygame.display.flip()

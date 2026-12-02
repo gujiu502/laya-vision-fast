@@ -1,0 +1,2 @@
+pygame==2.6.1
+tetris==1.0.0a0

@@ -56,15 +56,14 @@ class ArcadeStage(Stage):
         self.started = time.perf_counter_ns()
 
     def panel(self, name, context, move, status):
-        self.screen.fill((8, 7, 12))
+        self.shell()
         pygame.display.set_caption(f"Laya Arcade · {name}")
         self.text(name, 34, 51, 38)
-        self.text("Laya r2 · Live", 36, 105, 16, VIOLET)
+        self.text("Arcade evaluation", 36, 105, 16, VIOLET)
         for index, line in enumerate(context):
             self.text(line, 36, 235 + 26 * index, 16, MUTED)
         self.text(move, 36, 348, 24)
         self.text(status, 36, 401, 16, VIOLET)
-        self.text("Esc to close", 36, 515, 14, MUTED)
 
     def metric(self, label, value, y):
         self.text(label, 770, y, 16, MUTED)
@@ -177,11 +176,13 @@ def main():
     pygame.display.init()
     pygame.font.init()
     try:
+        stage = ArcadeStage(None)
+        stage.loading("Laya Arcade")
         with vision_server(checkpoint, out) as client:
             agent = ExpandedLaya(checkpoint, client)
             choice(agent, client, "Warm up the arcade controls.", {"a": "Left", "b": "Right"})
             with record_clip(out / "demo.mp4", silent) as capture:
-                stage = ArcadeStage(capture)
+                stage.capture = capture
                 if args.game == "breakout":
                     summary, moves = play_breakout(stage, args.runtime / "arcade", agent, client, motion)
                 else:

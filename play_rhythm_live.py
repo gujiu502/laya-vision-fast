@@ -19,7 +19,7 @@ from safetensors.numpy import save_file
 
 from evaluate_rhythm import ENGINE_REV, POSITION, choice, edited_choice, engine, hash_file, json_dump, json_load
 from expanded_laya import ExpandedLaya, QWEN_HEAD, vision_server
-from rhythm_live import HEIGHT, KEYS, LINE, WIDTH, Stage, Tile, accuracy, load_song, make_song, track_tiles
+from rhythm_live import CLOSE, HEIGHT, KEYS, LINE, WIDTH, Stage, Tile, accuracy, load_song, make_song, track_tiles
 
 
 PRIORITY = "rhythm.schedule_priority.weight"
@@ -126,9 +126,13 @@ def record_clip(path, wav):
 
 
 def check_events():
-    if any(event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE)
-           for event in pygame.event.get()):
-        raise SystemExit("Rhythm demonstration closed")
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT or (
+            event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+        ) or (
+            event.type == pygame.MOUSEBUTTONUP and event.button == 1 and CLOSE.collidepoint(event.pos)
+        ):
+            raise SystemExit(0)
 
 
 def play_song(stage, index, song, bridge, agent, client, head, trace, clip):
@@ -299,6 +303,7 @@ def main():
         if pygame.mixer.get_init() is None:
             raise RuntimeError("A live audio output device is needed")
         stage = Stage()
+        stage.loading("Laya Rhythm")
         print("Loading r2 in the local inference runtime", flush=True)
         results = []
         with vision_server(checkpoint, out) as client:
